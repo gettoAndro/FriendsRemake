@@ -52,7 +52,6 @@ kotlin {
             implementation(libs.koin.core)
             implementation(libs.coil.compose)
             implementation(libs.coil.ktor)
-            implementation(libs.kotlin.serialization.json)
 
             implementation(projects.shared)
         }

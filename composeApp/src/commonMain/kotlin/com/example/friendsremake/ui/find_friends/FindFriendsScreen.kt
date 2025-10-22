@@ -27,12 +27,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.koin.getScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import coil3.compose.AsyncImage
 import com.example.friendsremake.domain.model.User
 
-expect fun createFindFriendsScreen(): Screen
+class FindFriendsScreen : Screen {
+    @Composable
+    override fun Content() {
+        val viewModel = getScreenModel<FindFriendsViewModel>()
+        FindFriendsScreenRoot(viewModel)
+    }
+}
 
 @Composable
 fun FindFriendsScreenRoot(viewModel: FindFriendsViewModel) {
@@ -64,16 +71,21 @@ fun FindFriendsScreen(
         })
     }) {
         LazyColumn(modifier = Modifier.padding(it), state = listState) {
-            items(state.users) {
-                UserItem(it, onAdd = {})
+            items(state.users) { users ->
+                UserItem(
+                    item = users,
+                    onAdd = { user ->
+                        onAction(FindFriendsAction.OnAddFriend(user))
+                    }
+                )
             }
         }
     }
 
-    LaunchedEffect(listState) {
+    LaunchedEffect(listState, state.users.size) {
         snapshotFlow { listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index }
             .collect { lastVisible ->
-                if (lastVisible == state.users.lastIndex) {
+                if (lastVisible == state.users.lastIndex && !state.isLoading) {
                     onAction(FindFriendsAction.OnNextUsersPage)
                 }
             }

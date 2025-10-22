@@ -5,15 +5,13 @@ import com.example.friendsremake.data.source.remote.NetworkResult
 import com.example.friendsremake.domain.model.User
 import com.example.friendsremake.domain.usecase.AddFriendUseCase
 import com.example.friendsremake.domain.usecase.GetUsersUseCase
-import com.example.friendsremake.ui.common.CommonSavedStateHandle
 import com.example.friendsremake.ui.common.ViewModelWithState
 import kotlinx.coroutines.launch
 
 class FindFriendsViewModel(
     private val getUsersUseCase: GetUsersUseCase,
     private val addFriendUseCase: AddFriendUseCase,
-    savedStateHandle: CommonSavedStateHandle? = null
-) : ViewModelWithState<FindFriendsState>(initialState = FindFriendsState(), savedStateHandle = savedStateHandle) {
+) : ViewModelWithState<FindFriendsState>(initialState = FindFriendsState()) {
 
     init {
         getUsers()
@@ -22,6 +20,7 @@ class FindFriendsViewModel(
     fun onAction(action: FindFriendsAction) {
         when(action) {
             FindFriendsAction.OnNextUsersPage -> nextUsersPage()
+            is FindFriendsAction.OnAddFriend -> {}
         }
     }
 
@@ -33,7 +32,7 @@ class FindFriendsViewModel(
             getUsersUseCase(params = page).also { result ->
                 when (result) {
                     is NetworkResult.Success -> {
-                        setState { copy(users = state.value.users + result.data, page = page) }
+                        setState { copy(users = currentState.users + result.data, page = page) }
                     }
 
                     is NetworkResult.Error -> {}

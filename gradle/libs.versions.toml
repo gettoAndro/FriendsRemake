@@ -19,7 +19,6 @@ voyager = "1.0.1"
 coil = "3.3.0"
 napier = "2.7.1"
 sqldelight = "2.1.0"
-kotlinSerialisationJson = "1.9.0"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -52,7 +51,6 @@ napier = { module = "io.github.aakira:napier", version.ref = "napier" }
 sqldelight-android = { module = "app.cash.sqldelight:android-driver", version.ref = "sqldelight" }
 sqldelight-ios = { module = "app.cash.sqldelight:native-driver", version.ref = "sqldelight" }
 sqldelight-coroutines = { module = "app.cash.sqldelight:coroutines-extensions", version.ref = "sqldelight" }
-kotlin-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinSerialisationJson" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

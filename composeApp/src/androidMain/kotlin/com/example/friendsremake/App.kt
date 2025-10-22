@@ -2,11 +2,11 @@ package com.example.friendsremake
 
 import android.app.Application
 import com.example.friendsremake.di.androidModule
-import com.example.friendsremake.di.androidVMModule
 import com.example.friendsremake.di.apiModule
 import com.example.friendsremake.di.databaseModule
 import com.example.friendsremake.di.repositoryModule
 import com.example.friendsremake.di.useCaseModule
+import com.example.friendsremake.di.viewModelModule
 import io.github.aakira.napier.DebugAntilog
 import io.github.aakira.napier.Napier
 import org.koin.android.ext.koin.androidContext
@@ -24,7 +24,7 @@ class App : Application() {
                 databaseModule,
                 repositoryModule,
                 useCaseModule,
-                androidVMModule
+                viewModelModule
             )
         }
     }

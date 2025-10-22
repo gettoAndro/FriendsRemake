@@ -5,24 +5,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 open class ViewModelWithState<State>(
-    initialState: State,
-    private val savedStateHandle: CommonSavedStateHandle? = null,
-    private val stateKey: String = "state"
-): ScreenModel {
+    initialState: State
+) : ScreenModel {
     protected var currentState: State
         set(value) {
-            if (savedStateHandle == null) {
-                _state.value = value
-            } else {
-                savedStateHandle.set(stateKey, value)
-            }
+            _state.value = value
         }
         get() {
-            return savedStateHandle?.get(stateKey) ?: state.value
+            return state.value
         }
 
     private val _state = MutableStateFlow(initialState)
-    val state = savedStateHandle?.getStateFlow(stateKey, initialState) ?: _state.asStateFlow()
+    val state = _state.asStateFlow()
 
     protected inline fun setState(reducer: State.() -> State) {
         currentState = currentState.reducer()

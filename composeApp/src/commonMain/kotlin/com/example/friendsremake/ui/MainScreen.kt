@@ -14,7 +14,6 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import com.example.friendsremake.ui.find_friends.FindFriendsScreen
-import com.example.friendsremake.ui.find_friends.createFindFriendsScreen
 
 class MainScreen : Screen {
     @Composable
@@ -27,7 +26,7 @@ class MainScreen : Screen {
 fun MainScreenRoot() {
     val navigator = LocalNavigator.currentOrThrow
     MainScreen(
-        onNavigateToFindFriends = { navigator.push(createFindFriendsScreen()) }
+        onNavigateToFindFriends = { navigator.push(FindFriendsScreen()) }
     )
 }
 
