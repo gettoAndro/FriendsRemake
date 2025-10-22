@@ -1,0 +1,16 @@
+CREATE TABLE friend (
+ id TEXT PRIMARY KEY NOT NULL,
+ avatar TEXT NOT NULL,
+ name TEXT NOT NULL
+);
+
+getAllFriends:
+SELECT * FROM friend;
+
+insertFriend:
+INSERT OR REPLACE INTO friend(id, avatar, name)
+VALUES (?, ?, ?);
+
+deleteFriend:
+DELETE FROM friend
+WHERE id = ?;
