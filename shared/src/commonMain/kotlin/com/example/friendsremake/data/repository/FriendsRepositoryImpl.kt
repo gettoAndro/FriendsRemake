@@ -32,4 +32,8 @@ class FriendsRepositoryImpl(private val api: Api, private val database: FriendsD
     override suspend fun getFriends(): Flow<List<Friend>> {
         return database.friendQueries.getAllFriends().asFlow().mapToList(Dispatchers.IO)
     }
+
+    override suspend fun removeFriend(id: String) {
+        database.friendQueries.deleteFriend(id)
+    }
 }

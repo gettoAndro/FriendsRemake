@@ -11,4 +11,5 @@ interface FriendsRepository {
     suspend fun addFriend(user: User)
 
     suspend fun getFriends(): Flow<List<Friend>>
+    suspend fun removeFriend(id: String)
 }

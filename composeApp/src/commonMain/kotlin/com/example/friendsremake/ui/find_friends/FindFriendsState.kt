@@ -4,6 +4,7 @@ import com.example.friendsremake.domain.model.User
 
 data class FindFriendsState(
     val users: List<User> = emptyList(),
+    val usersAddedToFriend: List<User> = emptyList(),
     val page: Int = 0,
     val isLoading: Boolean = false
 )

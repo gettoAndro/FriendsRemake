@@ -1,7 +1,7 @@
-package com.example.friendsremake.ui
+package com.example.friendsremake.ui.friends
 
 import com.example.friendsremake.Friend
 
-data class MainState(
+data class FriendsState(
     val friends: List<Friend> = emptyList()
 )

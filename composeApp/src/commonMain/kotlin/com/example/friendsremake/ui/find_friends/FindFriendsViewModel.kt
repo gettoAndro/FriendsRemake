@@ -5,12 +5,14 @@ import com.example.friendsremake.data.source.remote.NetworkResult
 import com.example.friendsremake.domain.model.User
 import com.example.friendsremake.domain.usecase.AddFriendUseCase
 import com.example.friendsremake.domain.usecase.GetUsersUseCase
+import com.example.friendsremake.domain.usecase.RemoveFriendUseCase
 import com.example.friendsremake.ui.common.ViewModelWithState
 import kotlinx.coroutines.launch
 
 class FindFriendsViewModel(
     private val getUsersUseCase: GetUsersUseCase,
     private val addFriendUseCase: AddFriendUseCase,
+    private val removeFriendUseCase: RemoveFriendUseCase
 ) : ViewModelWithState<FindFriendsState>(initialState = FindFriendsState()) {
 
     init {
@@ -20,7 +22,8 @@ class FindFriendsViewModel(
     fun onAction(action: FindFriendsAction) {
         when(action) {
             FindFriendsAction.OnNextUsersPage -> nextUsersPage()
-            is FindFriendsAction.OnAddFriend -> {}
+            is FindFriendsAction.OnAddFriend -> addFriend(action.user)
+            is FindFriendsAction.OnRemoveFriend -> removeFriend(action.user)
         }
     }
 
@@ -49,6 +52,14 @@ class FindFriendsViewModel(
     fun addFriend(user: User) {
         screenModelScope.launch {
             addFriendUseCase(user)
+            setState { copy(usersAddedToFriend = currentState.usersAddedToFriend + user) }
+        }
+    }
+
+    fun removeFriend(user: User) {
+        screenModelScope.launch {
+            removeFriendUseCase(user.id)
+            setState { copy(usersAddedToFriend = currentState.usersAddedToFriend - user) }
         }
     }
 

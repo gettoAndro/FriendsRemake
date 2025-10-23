@@ -1,8 +1,8 @@
 package com.example.friendsremake.ui.find_friends
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -11,10 +11,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -32,6 +33,7 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import coil3.compose.AsyncImage
 import com.example.friendsremake.domain.model.User
+import com.example.friendsremake.ui.common.components.ScreenContentContainer
 
 class FindFriendsScreen : Screen {
     @Composable
@@ -61,7 +63,7 @@ fun FindFriendsScreen(
 ) {
     val listState = rememberLazyListState()
 
-    Scaffold(topBar = {
+    ScreenContentContainer(topBar = {
         TopAppBar(title = {
             Text("Find Friends")
         }, navigationIcon = {
@@ -70,12 +72,16 @@ fun FindFriendsScreen(
             }
         })
     }) {
-        LazyColumn(modifier = Modifier.padding(it), state = listState) {
-            items(state.users) { users ->
+        LazyColumn(state = listState) {
+            items(state.users) { item ->
                 UserItem(
-                    item = users,
+                    item = item,
+                    inList = state.usersAddedToFriend.contains(item),
                     onAdd = { user ->
                         onAction(FindFriendsAction.OnAddFriend(user))
+                    },
+                    onRemove = { user ->
+                        onAction(FindFriendsAction.OnRemoveFriend(user))
                     }
                 )
             }
@@ -93,10 +99,18 @@ fun FindFriendsScreen(
 }
 
 @Composable
-fun UserItem(item: User, onAdd: (User) -> Unit) {
+fun UserItem(
+    item: User,
+    inList: Boolean,
+    onAdd: (User) -> Unit,
+    onRemove: (User) -> Unit
+) {
+    val selectorColor =
+        if (inList) MaterialTheme.colorScheme.primary.copy(alpha = 0.2f) else MaterialTheme.colorScheme.background
+
     Row(
-        modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.background(selectorColor)
     ) {
         AsyncImage(
             model = item.avatarThumb,
@@ -108,8 +122,14 @@ fun UserItem(item: User, onAdd: (User) -> Unit) {
         Spacer(Modifier.size(8.dp))
         Text(item.name)
         Spacer(Modifier.weight(1f))
-        IconButton(onClick = { onAdd(item) }) {
-            Icon(Icons.Default.Add, contentDescription = null)
+        if (inList) {
+            IconButton(onClick = { onRemove(item) }) {
+                Icon(Icons.Default.Remove, contentDescription = null)
+            }
+        } else {
+            IconButton(onClick = { onAdd(item) }) {
+                Icon(Icons.Default.Add, contentDescription = null)
+            }
         }
     }
 }

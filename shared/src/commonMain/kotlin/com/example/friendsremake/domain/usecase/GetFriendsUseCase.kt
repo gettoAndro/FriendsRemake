@@ -8,8 +8,8 @@ import kotlinx.coroutines.flow.Flow
 class GetFriendsUseCase(
     private val friendsRepository: FriendsRepository,
     dispatcherProvider: DispatcherProvider
-) : UseCase<Unit, Flow<List<Friend>>>(dispatcherProvider) {
-    override suspend fun execute(params: Unit): Flow<List<Friend>> {
+) : NoParamUseCase<Flow<List<Friend>>>(dispatcherProvider) {
+    override suspend fun execute(): Flow<List<Friend>> {
         return friendsRepository.getFriends()
     }
 }
